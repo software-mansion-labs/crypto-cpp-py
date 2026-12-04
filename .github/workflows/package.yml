@@ -85,6 +85,9 @@ jobs:
     name: Upload package to ${{ github.event.inputs.package_index }}
     needs: [build_wheels, build_sdist]
     runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.package_index == 'TestPyPI' && 'testpypi' || 'pypi' }}
+    permissions:
+      id-token: write
 
     steps:
       - uses: actions/download-artifact@v7
@@ -104,5 +107,3 @@ jobs:
         if: ${{ github.event.inputs.package_index == 'PyPI' }}
         with:
           verbose: true
-          user: __token__
-          password: ${{ secrets.PYPI_TOKEN }}
